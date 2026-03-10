@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividades</title>
+    <link rel="stylesheet" href="../style/normalize.css" />
+    <link rel="stylesheet" href="../style/tarefa.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="loguin.html">Logout</a>
+      <ul>
+        <li>
+          <a href="tarefas.html?search=nova" class="addTarefaLink"
+            >Nova tarefa</a
+          >
+        </li>
+        <li>
+          <a href="gridTarefas.html?situacao=Pendentes" class="header-links"
+            >Pendentes</a
+          >
+        </li>
+        <li>
+          <a href="gridTarefas.html?situacao=Aprovadas" class="header-links"
+            >Aprovadas</a
+          >
+        </li>
+        <li>
+          <a href="gridTarefas.html?situacao=Recusadas" class="header-links"
+            >Recusadas</a
+          >
+        </li>
+      </ul>
+    </header>
+    <div class="gridContainer"></div>
+    <div id="totalHoras" style="display: none">
+      <h2 id="horasTotalText">Horas acumuladas:</h2>
+      <h2 id="horasTotalNumber"></h2>
+    </div>
+    <dialog id="dialog" class="confirm_dialog">
+      <p id="delete-dialog-msg">Deseja deletar a atividade?</p>
+      <p id="atualizarMsg" style="display: none">Confirmar Alteração?</p>
+      <div class="buttonsDialog">
+        <button id="confirm-dialog-button">Confirmar</button>
+        <button id="cancel-dialog-button">Cancelar</button>
+      </div>
+    </dialog>
+    <script
+      type="module"
+      src="../front-end/src/modules/tarefas/gridTarefas/gridTarefas.ts"
+    ></script>
+  </body>
+</html>

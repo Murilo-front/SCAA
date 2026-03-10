@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividade</title>
+    <link rel="stylesheet" href="../style/normalize.css" />
+    <link rel="stylesheet" href="../style/tarefa.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="loguin.html">Logout</a>
+      <ul>
+        <li><a href="tarefas.html?search=nova" class="addTarefaLink">Nova tarefa</a></li>
+        <li><a href="gridTarefas.html?situacao=Pendentes" class="header-links">Pendentes</a></li>
+        <li><a href="gridTarefas.html?situacao=Aprovadas" class="header-links">Aprovadas</a></li>
+        <li><a href="gridTarefas.html?situacao=Recusadas" class="header-links">Recusadas</a></li>
+      </ul>
+    </header>
+
+    <div class="container">
+    <form action="" id="addTarefaForm" class="addTarefaForm" autocomplete="off">
+      <fieldset class="fieldset">
+        <legend class="legenda">Adicione sua atividade</legend>
+        <label for="input-titulo">Titulo: <span style="color: red;">*</span></label>
+        <input type="text" id="input-titulo" name="titulo" class="input" autofocus required/>
+
+        <div class="row_session">
+          <div class="row_session_carga">
+            <label>Carga Horária: <span style="color: red;">*</span></label>
+            <input type="number" id="input-carga" name="cargaHoraria" class="input" required />
+          </div>
+          <div class="row_session_data">
+            <label>Data: <span style="color: red;">*</span></label>
+            <input type="date" id="input-data" name="data" class="input" required/>
+          </div>
+        </div>
+
+        <label>Descrição:</label>
+        <textarea type="text" id="text-descricao" name="descricao"/> </textarea>
+
+        <label for="select" class="label">Tipo da atividade <span style="color: red;">*</span></label>
+        <select id="select" name="opcoes" class="input" required>
+          <option value="">Selecione o tipo</option>
+          <option value="palestras">Palestras</option>
+          <option value="workshops/minicursos">Workshops ou Minicursos</option>
+          <option value="projetos">Projetos de pesquisa ou extensão</option>
+          <option value="atividadesComp">Atividades complementares</option>
+        </select>
+
+        <div class="footer-form" style="display: none;">
+          <button href="#" id="refazerBtn"
+          class="refazerBtn">Refazer</button>
+          <button type="submit" id="addTarefaBtn" class="addTarefaBtn">
+            <b id="enviarBtn">Enviar</b>
+            <b id="atualizarBtn" style="display: none;">Atualizar</b>
+          </button>
+        </div>
+
+        <dialog id="dialog" class="dialog_cadastro">
+          <p id="enviarMsg">Tarefa cadastrada!</p>
+          <p id="atualizarMsg" style="display: none;">Tarefa atualizada!</p>
+          <button id="fechar-dialog" type="button">Fechar</button>
+        </dialog>
+      </fieldset>
+    </form>
+    </div>
+
+    <script type="module" src="../front-end/src/modules/tarefas/interfaceTarefa/tarefas.ts"></script>
+  </body>
+</html>
