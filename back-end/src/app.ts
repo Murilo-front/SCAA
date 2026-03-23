@@ -5,9 +5,17 @@ import { errorMiddleware } from "./erros/errorMiddleware";
 import { usuarioSequelize } from "./database/usuarios.db";
 import { tarefasSequelize } from "./database/tarefas.db";
 import SQLiteStore from "connect-sqlite3";
+import http from "http";
+import { Server } from "socket.io";
 const session = require("express-session");
 
 const app = express();
+const server = http.createServer(app);
+
+// Conecta servidor com o Socket.io
+export const io = new Server(server, {
+  cors: { origin: "*" },
+});
 
 app.use(cors());
 
@@ -43,9 +51,10 @@ app.use("/", routes);
 
 app.use(errorMiddleware);
 
+// Inicia/cria bancos de dados e o servidor
 usuarioSequelize.sync().then(() => {
   tarefasSequelize.sync().then(() => {
     console.log("DB conectado");
-    app.listen(3000, () => console.log("server ON"));
+    server.listen(3000, () => console.log("Servidor rodando"));
   });
 });

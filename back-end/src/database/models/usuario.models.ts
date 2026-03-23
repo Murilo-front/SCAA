@@ -2,11 +2,11 @@ import { DataTypes, Model } from "sequelize";
 import { usuarioSequelize } from "../usuarios.db";
 
 export class User extends Model {
-  id!: number;
-  nome!: string;
-  senha!: string;
-  email!: string;
-  perfil!: string;
+  declare id: number;
+  declare nome: string;
+  declare senha: string;
+  declare email: string;
+  declare perfil: string;
 }
 
 User.init(

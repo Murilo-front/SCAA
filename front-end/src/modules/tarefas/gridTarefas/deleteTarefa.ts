@@ -1,5 +1,6 @@
 import { DOM } from "../../../shared/dom";
 import { tarefaDelete } from "../../../api/tarefa.delete";
+import { somaCarga } from "./user.gridTarefas";
 
 export async function deletarTarefa(card: HTMLDivElement, cardId: number) {
   DOM.dialog!.style.display = "block";
@@ -11,10 +12,11 @@ export async function deletarTarefa(card: HTMLDivElement, cardId: number) {
     async () => {
       await tarefaDelete(cardId);
 
-      card.style.display = "none";
+      card.remove();
 
       DOM.dialog!.style.display = "none";
       DOM.body!.style.removeProperty("--display_after_body");
+      somaCarga();
     },
     { once: true },
   );

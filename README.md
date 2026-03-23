@@ -59,6 +59,7 @@ alt="Tela de vizualizar tarefas aluno">
 - Sequelize
 - Sessions
 - Bcrypt
+- Socket.io
 - ts-node-dev (ambiente de desenvolvimento)
 
 ### Frontend
@@ -67,6 +68,7 @@ alt="Tela de vizualizar tarefas aluno">
 - CSS3
 - TypeScript
 - icomoon
+- Socket.io
 - Vite (ambiente de desenvolvimento front-end)
 
 ### Ferramentas de execução

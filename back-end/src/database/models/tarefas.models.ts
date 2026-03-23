@@ -2,14 +2,14 @@ import { DataTypes, Model } from "sequelize";
 import { tarefasSequelize } from "../tarefas.db";
 
 export class Tarefa extends Model {
-  id!: number;
-  titulo!: string;
-  carga!: string;
-  data!: string;
-  tipo!: string;
-  descricao?: string;
-  situacao!: string;
-  idAluno!: number;
+  declare id: number;
+  declare titulo: string;
+  declare carga: string;
+  declare data: string;
+  declare tipo: string;
+  declare descricao?: string;
+  declare situacao: string;
+  declare idAluno: number;
 }
 
 Tarefa.init(

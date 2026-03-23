@@ -63,9 +63,9 @@ export async function criaTarefa(
       situacao,
       idAluno,
     );
-    const tarefaInfo: Tarefa = tarefa.getTask;
+    const Novatarefa: Tarefa = tarefa.getTask;
 
-    await taskWriteService.create(tarefaInfo);
+    const tarefaInfo = await taskWriteService.create(Novatarefa);
 
     return tarefaInfo;
   } catch (erro) {

@@ -1,7 +1,7 @@
 import { DOM } from "../../../shared/dom";
-import { recuperaPerfil } from "../../../shared/shared";
+import { recuperaPerfil, excluiPerfil } from "../../../shared/shared";
 import { tarefasGet } from "../../../api/tarefas.get";
-import { mostraTarefas } from "./user.gridTarefas";
+import { mostraTarefas, somaCarga } from "./user.gridTarefas";
 import { deletarTarefa } from "./deleteTarefa";
 import { altearSituacao } from "./situacaoTarefa";
 
@@ -16,7 +16,6 @@ export interface TarefasArray {
   const params = new URLSearchParams(window.location.search);
   const situacao = params.get("situacao") as string;
   const perfil = recuperaPerfil() as string;
-  let somaHoras: number = 0;
 
   const paramsGet = new URLSearchParams({
     perfil: perfil,
@@ -41,17 +40,15 @@ export interface TarefasArray {
   // Recupera lista de tarefas
   const tarefasArray: TarefasArray[] | null = await tarefasGet(paramsGet);
 
-  // faz soma das horas acumuladas e acrecenta
-  if (perfil == "aluno") {
-    tarefasArray!.forEach((tarefa) => {
-      somaHoras += parseInt(tarefa.carga);
-    });
-    DOM.horasTotalNumber!.textContent = `${somaHoras}`;
-  }
-
-  // Mostra tarefas no DOM
   mostraTarefas(perfil, situacao, tarefasArray!);
+
+  // faz soma das horas acumuladas e acrecenta
+  somaCarga();
 })();
+
+DOM.logoutLink!.addEventListener("click", () => {
+  excluiPerfil();
+});
 
 // Event listner para qualquer elemento dentro da grid
 DOM.gridConteiner!.addEventListener("click", async (e) => {

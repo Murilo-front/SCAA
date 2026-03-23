@@ -25,6 +25,7 @@ export const DOM = {
   addTarefaLink: document.querySelector(
     ".addTarefaLink",
   ) as HTMLLinkElement | null,
+  logoutLink: document.querySelector(".logout") as HTMLLinkElement,
   container: document.querySelector(".container") as HTMLDivElement | null,
   gridConteiner: document.querySelector(
     ".gridContainer",

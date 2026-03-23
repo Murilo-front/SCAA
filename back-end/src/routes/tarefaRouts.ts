@@ -8,6 +8,8 @@ import {
   atualizaSituacao,
 } from "../controllers/tarefas/tarefasController";
 import { Tarefa, TarefasArray } from "../controllers/tarefas/tarefasController";
+import { io } from "../app";
+import { AppError } from "../erros/AppError";
 
 const tarefaRouts = express.Router();
 
@@ -15,6 +17,11 @@ tarefaRouts.post("/", async (req, res, next) => {
   try {
     const { titulo, carga, data, tipo, descricao } = req.body;
     const idAluno: number | undefined = req.session.userId;
+
+    if (!idAluno) {
+      throw new AppError("Aluno não identificado");
+    }
+
     const tarefa = await criaTarefa(
       titulo,
       carga,
@@ -23,6 +30,8 @@ tarefaRouts.post("/", async (req, res, next) => {
       descricao,
       idAluno!,
     );
+
+    io.emit("nova_tarefa", tarefa.toJSON());
 
     res.status(201).json(tarefa);
   } catch (error) {
@@ -35,13 +44,18 @@ tarefaRouts.get("/search", async (req, res, next) => {
     const [perfil, situacao] = [req.query.perfil, req.query.situacao];
     if (perfil == "aluno") {
       const idAluno = req.session.userId as number;
-      const arrayTarefas: TarefasArray[] = await recuperaTarefas(
+
+      if (!idAluno) {
+        throw new AppError("Aluno não identificado");
+      }
+
+      let arrayTarefas: TarefasArray[] = await recuperaTarefas(
         situacao as string,
         idAluno,
       );
       res.status(201).json(arrayTarefas);
     } else if (perfil == "coordenador") {
-      const arrayTarefas: TarefasArray[] = await recuperaTarefas(
+      let arrayTarefas: TarefasArray[] = await recuperaTarefas(
         situacao as string,
       );
       res.status(201).json(arrayTarefas);
@@ -75,6 +89,11 @@ tarefaRouts.put("/:id", async (req, res, next) => {
       parseInt(id),
     );
 
+    io.emit("tarefa_atualizada", {
+      id,
+      titulo,
+    });
+
     res.status(201).json(tarefaAtualizada);
   } catch (error) {
     next(error);
@@ -86,6 +105,8 @@ tarefaRouts.delete("/:id", async (req, res, next) => {
     const { id } = req.params;
 
     await deletaTarefa(parseInt(id));
+
+    io.emit("tarefa_deletada", id);
 
     res.status(200).json("Tarefa deletada");
   } catch (error) {
@@ -99,6 +120,8 @@ tarefaRouts.patch("/:id", async (req, res, next) => {
     const { situacao } = req.body;
 
     const tarefaAtualizada = await atualizaSituacao(parseInt(id), situacao);
+
+    io.emit("tarefa_situacao", id);
 
     res.status(200).json(tarefaAtualizada);
   } catch (error) {

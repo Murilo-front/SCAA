@@ -1,4 +1,5 @@
 import { DOM } from "./dom.js";
+import { socketEvents } from "./socket/socketEvents.js";
 
 export interface Usuario {
   id: number;
@@ -9,12 +10,17 @@ export interface Usuario {
 }
 
 export interface Tarefa {
+  id: number;
   titulo: string;
   carga: string;
   data: string;
   tipo: string;
   descricao?: string;
+  situacao: string;
 }
+
+// Funução com eventos do Socket.io
+socketEvents();
 
 // Cria event listner de input para inpedir que o usuário coloque espaço em qualquer input
 export function removeEspaco() {
@@ -30,11 +36,16 @@ export function removeEspaco() {
 }
 
 export function salvaPerfil(perfil: string) {
-  localStorage.setItem("loginPerfil", perfil);
+  sessionStorage.setItem("loginPerfil", perfil);
   return null;
 }
 
 export function recuperaPerfil() {
-  const loginPerfil: string | null = localStorage.getItem("loginPerfil");
+  const loginPerfil: string | null = sessionStorage.getItem("loginPerfil");
   return loginPerfil;
+}
+
+export function excluiPerfil() {
+  sessionStorage.removeItem("loginPerfil");
+  return;
 }
